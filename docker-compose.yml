@@ -1,0 +1,31 @@
+services:
+  jenkins:
+    build: ./jenkins
+    ports:
+      - "8080:8080"
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"
+      JENKINS_ADMIN_PASSWORD: "${JENKINS_ADMIN_PASSWORD:-admin123}"
+      JENKINS_PUBLIC_URL: "${JENKINS_PUBLIC_URL:-http://localhost:8080/}"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+
+  sonarqube:
+    image: sonarqube:community
+    ports:
+      - "9000:9000"
+    environment:
+      # lets SonarQube run without changing vm.max_map_count on the host
+      SONAR_SEARCH_JAVAADDITIONALOPTS: "-Dnode.store.allow_mmap=false"
+      # lets SonarQube call the Jenkins container by its docker hostname
+      SONAR_VALIDATEWEBHOOKS: "false"
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_extensions:/opt/sonarqube/extensions
+      - sonar_logs:/opt/sonarqube/logs
+
+volumes:
+  jenkins_home:
+  sonar_data:
+  sonar_extensions:
+  sonar_logs:

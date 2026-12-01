@@ -1,0 +1,4 @@
+[MASTER]
+ignore=tests
+[MESSAGES CONTROL]
+disable=too-few-public-methods

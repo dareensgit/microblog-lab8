@@ -1,0 +1,25 @@
+REAL terminal output from a local run of this code (python 3.12). This is NOT Jenkins evidence.
+Your Jenkins/SonarQube/Slack/Jira screenshots have to come from your own run (see RUNBOOK.md).
+
+=== pytest + coverage (baseline, gate should PASS) ===
+...................                                                      [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name              Stmts   Miss  Cover
+-------------------------------------
+app/__init__.py       8      0   100%
+app/models.py        37      0   100%
+app/routes.py        38      0   100%
+app/utils.py          8      0   100%
+-------------------------------------
+TOTAL                91      0   100%
+19 passed in 0.33s
+
+=== pylint ===
+
+------------------------------------
+Your code has been rated at 10.00/10
+
+
+=== bandit ===

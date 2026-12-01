@@ -1,0 +1,9 @@
+{
+  "name": "jenkins-lab8",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [8080, 9000],
+  "portsAttributes": {
+    "8080": { "label": "Jenkins" },
+    "9000": { "label": "SonarQube" }
+  }
+}
